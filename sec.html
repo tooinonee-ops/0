@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+
+<title>دعوة</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Reem Kufi', sans-serif;
+  scroll-behavior:smooth;
+  text-align:center;
+  overflow-x:hidden;
+  background:#e5e5e5;
+}
+
+html, body {
+  width:100%;
+  height:100%;
+  overflow-x:hidden;
+}
+
+/* الصفحة الأولى */
+.section1{
+  height:100vh;
+  padding-top:40px;
+  text-align:center;
+}
+
+/* النصوص */
+.eid-title{
+  font-size:30px;
+  font-weight:700;
+  color:#222;
+}
+
+.eid-subtitle{
+  font-size:22px;
+  color:#444;
+  margin-bottom:30px;
+}
+
+/* حاوية الغلاف والأسطوانة */
+.record-box{
+  position:relative;
+  width:320px;
+  height:360px;
+  margin:0 auto;
+}
+
+/* الغلاف */
+.cover{
+  width:300px;
+  height:300px;
+  background:white;
+  position:relative;
+  z-index:3;
+  overflow:hidden;
+  border-radius:20px;
+  box-shadow:0 10px 20px rgba(0,0,0,0.2);
+  margin:0 auto;
+}
+
+.cover img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* الأسطوانة */
+.record{
+  position:absolute;
+  top:140px;
+  left:50%;
+  transform:translateX(-50%);
+
+  width:280px;
+  height:280px;
+  border-radius:50%;
+
+  background:
+    radial-gradient(circle at center,
+      #c40000 0 55px,
+      #111 56px 70px,
+      transparent 71px
+    ),
+    repeating-radial-gradient(circle,
+      #444 0 2px,
+      #000 2px 4px
+    );
+
+  box-shadow:
+    0 15px 25px rgba(0,0,0,0.4),
+    inset 0 0 20px rgba(255,255,255,0.1);
+
+  animation:spin 4s linear infinite;
+  animation-play-state:paused;
+
+  z-index:1;
+}
+
+@keyframes spin{
+  from{transform:translateX(-50%) rotate(0deg)}
+  to{transform:translateX(-50%) rotate(360deg)}
+}
+
+/* زر التشغيل داخل الأسطوانة */
+.button{ all:unset; cursor:pointer; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); border-radius:50%; } .button-outer{ border-radius:50%; } /* زر التشغيل الداخلي */ .button-inner { width: 120px; height: 120px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle, #d40000, #8b0000); box-shadow: inset 0 4px 8px rgba(255,255,255,0.4), inset 0 -4px 8px rgba(0,0,0,0.6), 0 5px 10px rgba(0,0,0,0.4); position: relative; transition: transform 0.15s; } /* المثلث الأحمر (▶) */ .button-inner.play::after { content: ""; display: block; width: 0; height: 0; border-left: 15px solid #8b0000; border-top: 10px solid transparent; border-bottom: 15px solid transparent; position: absolute; top: 70%; /* خليه منخفض داخل الزر */ left: 50%; transform: translateX(-50%); } /* شكل الإيقاف (⏸) */ .button-inner.pause::after { content: ""; display: block; width: 12px; height: 30px; background: #8b0000; position: absolute; top: 70%; /* خليه منخفض داخل الزر */ left: 50%; transform: translateX(-50%); } .button-inner.pause::before { content: ""; display: block; width: 12px; height: 30px; background: #8b0000; position: absolute; right: 30%; top: 70%; /* خليه منخفض داخل الزر */ left: 50%; transform: translateX(-50%); } /* عند الضغط */ 
+.button:active .button-inner { transform: scale(0.9); }
+
+/* بين الصفحات */
+.between-image{
+  width:100%;
+  margin-top:-170px;
+  text-align:center;
+}
+
+.between-image img{
+  width:90%;
+  max-width:500px;
+  height:auto;
+  display:block;
+  margin:0 auto;
+}
+
+/* الصفحة الثانية */
+.section2{
+  height:100vh;
+  width:100%;
+  background-image:url("background.jpg");
+  background-size:cover;
+  background-position:center 260px;
+  background-repeat:no-repeat;
+  text-align:center;
+}
+
+.invite-wrapper{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  margin:0 auto;
+}
+
+.invite-card{
+  max-width:350px;
+  width:90%;
+  height:auto;
+  box-shadow:0 10px 25px rgba(0,0,0,0.3);
+  margin-bottom:15px;
+}
+
+.eid-date{
+  font-size:20px;
+  color:#fff;
+}
+
+/* Media Queries لتناسب الجوال */
+@media (max-width:400px){
+  .record-box { width:240px; height:270px; }
+  .cover { width:220px; height:220px; border-radius:15px; }
+  .record { width:200px; height:200px; top:100px; }
+  .button-inner { width:80px; height:80px; }
+  .button-inner.play::after { border-left: 18px solid #ff3333; border-top: 10px solid transparent; border-bottom: 10px solid transparent; }
+  .button-inner.pause::after, .button-inner.pause::before { width: 8px; height: 20px; left: 28%; right: 28%; }
+  .between-image { margin-top:-120px; }
+  .eid-title { font-size:24px; }
+  .eid-subtitle { font-size:18px; margin-bottom:20px; }
+  .eid-date { font-size:16px; }
+}
+</style>
+</head>
+
+<body>
+
+<section class="section1">
+
+<div class="eid-title">عيد الفطر</div>
+<div class="eid-subtitle">1447</div>
+
+<div class="record-box">
+<div class="cover">
+<img src="https://i.pinimg.com/736x/74/3c/b7/743cb7923c20ec9a0ac142156fbb8e35.jpg">
+</div>
+
+<div class="record" id="record">
+<button class="button" id="play-btn">
+<div class="button-outer">
+<div class="button-inner" id="icon"></div>
+</div>
+</button>
+</div>
+</div>
+
+</section>
+
+<section class="between-image">
+  <img src="كلمات.png" alt="">
+</section>
+
+<section class="section2" id="invite">
+<div class="invite-wrapper">
+<img src="card.jpg" class="invite-card">
+<div class="eid-date">1 شوال 1447 هـ</div>
+</div>
+</section>
+
+<audio id="music" loop>
+<source src="mh.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById("music")
+const playBtn = document.getElementById("play-btn")
+const icon = document.getElementById("icon")
+const record = document.getElementById("record")
+
+music.volume = 0.7
+
+// افتراضيًا زر التشغيل يظهر المثلث
+icon.classList.add("play")
+
+playBtn.onclick = () => {
+  if (music.paused) {
+    music.play()
+    icon.classList.remove("play")
+    icon.classList.add("pause")
+    record.style.animationPlayState = "running"
+  } else {
+    music.pause()
+    icon.classList.remove("pause")
+    icon.classList.add("play")
+    record.style.animationPlayState = "paused"
+  }
+}
+
+/* تمرير تلقائي */
+setTimeout(()=>{
+  document.getElementById("invite").scrollIntoView({
+    behavior:"smooth"
+  })
+},4000)
+</script>
+
+</body>
+</html>
